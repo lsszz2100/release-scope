@@ -7,6 +7,8 @@ import subprocess
 import sys
 from pathlib import PurePosixPath
 
+from personal_data import find_personal_data
+
 RULES = {
     "private-key": re.compile(rb"-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----"),
     "github-token": re.compile(rb"\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,})\b"),
@@ -38,7 +40,7 @@ def path_rule(path):
     return None
 
 
-def inspect_blob(path, content, size_limit=MAX_BYTES):
+def inspect_blob(path, content, size_limit=MAX_BYTES, emails=False):
     findings = []
     if rule := path_rule(path):
         findings.append({"rule": rule, "path": path})
@@ -52,10 +54,12 @@ def inspect_blob(path, content, size_limit=MAX_BYTES):
             ):
                 continue
             findings.append({"rule": name, "path": path, "line": content.count(b"\n", 0, match.start()) + 1})
+    for line, rule in find_personal_data(content.decode("utf-8", errors="replace"), emails):
+        findings.append({"rule": rule, "path": path, "line": line})
     return findings
 
 
-def inspect_staged():
+def inspect_staged(emails=False):
     changed = set(git("diff", "--cached", "--no-ext-diff", "--name-only", "-z", "--diff-filter=ACMRTU").split(b"\x00"))
     findings = []
     for entry in git("ls-files", "--stage", "-z").split(b"\x00"):
@@ -73,16 +77,17 @@ def inspect_staged():
         if size > MAX_BYTES:
             findings.append({"rule": "manual-binary-or-large-file-review", "path": path})
             continue
-        findings.extend(inspect_blob(path, git("cat-file", "blob", object_id)))
+        findings.extend(inspect_blob(path, git("cat-file", "blob", object_id), emails=emails))
     return findings, len(changed - {b""})
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--json", action="store_true", help="Produce machine-readable results.")
+    parser.add_argument("--emails", action="store_true", help="Also report personal email addresses.")
     args = parser.parse_args(argv)
     try:
-        findings, count = inspect_staged()
+        findings, count = inspect_staged(args.emails)
     except (subprocess.CalledProcessError, OSError, ValueError):
         print("Unable to inspect the staged Git snapshot.", file=sys.stderr)
         return 2

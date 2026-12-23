@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "release-scope"
+version = "0.2.0"
+description = "Check staged Git files for credentials and personal data before you publish them."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["git", "security", "secrets", "pii", "privacy", "cli"]
+
+[project.urls]
+Homepage = "https://github.com/lsszz2100/release-scope"
+
+[project.scripts]
+release-scope = "release_scope:main"
+
+[tool.setuptools]
+py-modules = ["release_scope", "personal_data"]

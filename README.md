@@ -12,15 +12,16 @@
 
 </div>
 
-A clean working tree does not prove that the staged version is safe to publish. Release Scope inspects the exact staged Git objects and reports suspicious paths, recognizable credential patterns, and files that need manual review. It never displays a matched credential.
+A clean working tree does not prove that the staged version is safe to publish. Release Scope inspects the exact staged Git objects and reports suspicious paths, recognizable credential patterns, and files that need manual review. It also finds personal data such as national IDs, card numbers and phone numbers. It never displays a matched value.
 
 ## Quick start
 
 Run inside a Git worktree with staged changes.
 
 ```sh
+pipx install git+https://github.com/lsszz2100/release-scope
 git add README.md
-python /path/to/release-scope/release_scope.py
+release-scope
 ```
 
 Use `--json` for structured results.
@@ -40,6 +41,20 @@ Use `--json` for structured results.
 | 1 | Review required |
 | 2 | Inspection failed |
 
+## Personal data
+
+Keys are not the only thing that gets published by accident. Staged text is also checked for:
+
+| Kind | Coverage | How false alarms are reduced |
+| --- | --- | --- |
+| National IDs | Korea, China, Taiwan, Japan (My Number), US (SSN) | check digit or real birth date; My Number and SSN also need a keyword on the line |
+| Payment cards | 16-digit cards and Amex | Luhn check; published test cards are skipped |
+| Mobile numbers | Korea, Japan, China | common dummy numbers are skipped; Chinese numbers need a keyword |
+| Home folder paths | `/home/<name>`, `/Users/<name>`, `C:\Users\<name>` | generic names such as `user` and `runner` are skipped |
+| Email addresses | only with `--emails` | role, example and noreply addresses are skipped |
+
+Names, street addresses and landline numbers are not detected.
+
 ## How it works
 
 ```mermaid
@@ -53,8 +68,8 @@ flowchart LR
 
 1. Enumerates added, copied, modified, renamed and type-changed index paths.
 2. Reads their staged objects by object ID.
-3. Checks common key formats and sensitive filenames; flags binary, oversized and nonregular files.
-4. Emits rule names, paths and line numbers. Credential values are omitted.
+3. Checks common key formats, personal data and sensitive filenames; flags binary, oversized and nonregular files.
+4. Emits rule names, paths and line numbers. Matched values are omitted.
 
 This is a lightweight supplementary check. It can miss secrets and personal information and may flag legitimate examples. Review all changes, check dependencies and scan history with a dedicated scanner before publishing. No guarantee of security is made.
 
