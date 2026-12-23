@@ -19,8 +19,9 @@ A clean working tree does not prove that the staged version is safe to publish. 
 Run inside a Git worktree with staged changes.
 
 ```sh
+pipx install git+https://github.com/lsszz2100/release-scope
 git add README.md
-python /path/to/release-scope/release_scope.py
+release-scope
 ```
 
 Use `--json` for structured results.

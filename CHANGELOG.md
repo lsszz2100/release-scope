@@ -1,8 +1,9 @@
 # Release history
 
-## Unreleased
+## 2026-12-23 — v0.2.0
 
 - Detect personal data: Korean, Chinese, Taiwanese, Japanese and US ID numbers, payment cards, Korean, Japanese and Chinese mobile numbers, and home folder paths.
+- Install with pipx and run it as `release-scope`.
 - Add `--emails` to report personal email addresses.
 
 ## 2026-12-23 — Initial release (v0.1.0)

@@ -5,8 +5,9 @@
 Git 공개 전 검사 도구입니다. 커밋 예정인 인덱스의 실제 파일을 읽어 비밀키 패턴, 민감 파일명, 수동 검토가 필요한 파일을 보고합니다. 외부 의존성이 없으며 탐지한 키 값은 출력하지 않습니다.
 
 ```sh
+pipx install git+https://github.com/lsszz2100/release-scope
 git add README.md
-python /path/to/release-scope/release_scope.py --json
+release-scope --json
 ```
 
 개인정보도 검사합니다. 주민등록번호와 중국·대만·일본·미국 신분 번호, 카드 번호, 한국·일본·중국 휴대폰 번호, PC 사용자 폴더 경로를 찾습니다. 검증 숫자, 생년월일, 주변 단어를 확인해 오탐을 줄입니다. 이메일 주소는 `--emails`를 붙일 때만 검사합니다. 사람 이름과 집 주소는 찾지 못합니다.

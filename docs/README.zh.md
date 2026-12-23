@@ -5,8 +5,9 @@
 用于发布前检查 Git 暂存内容的轻量工具。检测常见密钥格式、敏感文件名以及需要人工审查的文件。无需外部依赖，不输出检测到的凭据值。
 
 ```sh
+pipx install git+https://github.com/lsszz2100/release-scope
 git add README.md
-python /path/to/release-scope/release_scope.py --json
+release-scope --json
 ```
 
 同时检查个人信息：韩国、中国大陆、台湾、日本和美国的身份号码，银行卡号，韩国、日本、中国大陆的手机号，以及用户目录路径。通过校验码、出生日期和附近的关键词减少误报。邮箱地址仅在使用 `--emails` 时检查。无法识别姓名和住址。

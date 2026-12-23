@@ -5,8 +5,9 @@
 Git の公開前にステージ済みの内容を検査する軽量ツールです。秘密鍵などのパターン、機密ファイル名、手動確認が必要なファイルを報告します。外部依存関係はなく、検出した認証情報の値は出力しません。
 
 ```sh
+pipx install git+https://github.com/lsszz2100/release-scope
 git add README.md
-python /path/to/release-scope/release_scope.py --json
+release-scope --json
 ```
 
 個人情報も検査します。韓国・中国・台湾・日本（マイナンバー）・米国の ID 番号、カード番号、韓国・日本・中国の携帯電話番号、ホームフォルダーのパスを検出します。チェックディジット、生年月日、周辺のキーワードで誤検出を減らします。メールアドレスは `--emails` を付けたときだけ検査します。氏名と住所は検出できません。
