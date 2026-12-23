@@ -139,28 +139,30 @@ def is_home_path(value: str, line: str) -> bool:
 
 
 # Every number rule needs at least nine digits, separated by one character at most.
-_DIGIT_RUN = re.compile(r"\d(?:[ -]?\d){8}")
+_DIGIT_RUN = re.compile(r"\d(?:[ -]?\d){8}", re.ASCII)
 # Numbers must not be glued to other digits, letters, or a decimal point.
 _L = r"(?<![\w.-])"
 _R = r"(?![\w-]|\.\d)"
 
 
+# ASCII only: the validators read ASCII digits, and Korean or Japanese text may
+# touch a number directly without hiding it.
 NUMBER_RULES = [
-    ("korean-resident-number", re.compile(_L + r"\d{6}-[1-8]\d{6}" + _R), is_korean_rrn),
-    ("chinese-resident-id", re.compile(_L + r"[1-9]\d{16}[\dXx]" + _R), is_chinese_id),
-    ("taiwanese-national-id", re.compile(_L + r"[A-Z][1289]\d{8}" + _R), is_taiwan_id),
-    ("japanese-my-number", re.compile(_L + r"\d{4}[ -]?\d{4}[ -]?\d{4}" + _R), is_my_number),
-    ("us-social-security-number", re.compile(_L + r"\d{3}-\d{2}-\d{4}" + _R), is_us_ssn),
+    ("korean-resident-number", re.compile(_L + r"\d{6}-[1-8]\d{6}" + _R, re.ASCII), is_korean_rrn),
+    ("chinese-resident-id", re.compile(_L + r"[1-9]\d{16}[\dXx]" + _R, re.ASCII), is_chinese_id),
+    ("taiwanese-national-id", re.compile(_L + r"[A-Z][1289]\d{8}" + _R, re.ASCII), is_taiwan_id),
+    ("japanese-my-number", re.compile(_L + r"\d{4}[ -]?\d{4}[ -]?\d{4}" + _R, re.ASCII), is_my_number),
+    ("us-social-security-number", re.compile(_L + r"\d{3}-\d{2}-\d{4}" + _R, re.ASCII), is_us_ssn),
     ("payment-card", re.compile(
-        _L + r"(?:[2-6]\d{3}(?P<s>[ -]?)\d{4}(?P=s)\d{4}(?P=s)\d{4}|3[47]\d{2}[ -]?\d{6}[ -]?\d{5})" + _R),
+        _L + r"(?:[2-6]\d{3}(?P<s>[ -]?)\d{4}(?P=s)\d{4}(?P=s)\d{4}|3[47]\d{2}[ -]?\d{6}[ -]?\d{5})" + _R, re.ASCII),
      is_card),
     ("korean-mobile-number", re.compile(
-        r"(?<![\w.-])(?:\+82[ -]?10|010)(?P<p>[ -])\d{4}(?P=p)\d{4}" + _R), is_mobile),
-    ("japanese-mobile-number", re.compile(_L + r"0[789]0-\d{4}-\d{4}" + _R), is_mobile),
-    ("chinese-mobile-number", re.compile(_L + r"1[3-9]\d{9}" + _R), is_cn_mobile),
+        r"(?<![\w.-])(?:\+82[ -]?10|010)(?P<p>[ -])\d{4}(?P=p)\d{4}" + _R, re.ASCII), is_mobile),
+    ("japanese-mobile-number", re.compile(_L + r"0[789]0-\d{4}-\d{4}" + _R, re.ASCII), is_mobile),
+    ("chinese-mobile-number", re.compile(_L + r"1[3-9]\d{9}" + _R, re.ASCII), is_cn_mobile),
 ]
 HOME_PATH = re.compile(
-    r"(?:\b[A-Za-z]:(?:\\\\|\\|/)Users(?:\\\\|\\|/)|(?<![\w.])/(?:home|Users)/)[A-Za-z0-9._-]+")
+    r"(?:\b[A-Za-z]:(?:\\\\|\\|/)Users(?:\\\\|\\|/)|(?<![\w.])/(?:home|Users)/)[\w.-]+")
 EMAIL = re.compile(
     r"(?<![\w.+/:-])[A-Za-z0-9][A-Za-z0-9._%+-]*@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}\b")
 RULE_NAMES = [name for name, _, _ in NUMBER_RULES] + ["home-path", "email-address"]

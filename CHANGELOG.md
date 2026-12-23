@@ -1,5 +1,11 @@
 # Release history
 
+## 2026-12-23 — v0.2.1
+
+- Fix a crash on ID-like numbers written with full-width digits.
+- Detect numbers that directly touch Korean, Chinese or Japanese text.
+- Detect home folder paths with non-Latin user names.
+
 ## 2026-12-23 — v0.2.0
 
 - Detect personal data: Korean, Chinese, Taiwanese, Japanese and US ID numbers, payment cards, Korean, Japanese and Chinese mobile numbers, and home folder paths.

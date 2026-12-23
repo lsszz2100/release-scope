@@ -87,6 +87,21 @@ class PersonalDataTests(unittest.TestCase):
             expected = [(2 * i + 2, rule) for i, (rule, _) in enumerate(HITS)]
             self.assertEqual(pd.find_personal_data(text, emails=True), expected)
 
+    def test_full_width_digits_do_not_crash(self):
+        full_width = RRN.translate({ord("0") + i: 0xFF10 + i for i in range(10)})
+        for text in (full_width, full_width[:7] + RRN[7] + full_width[8:], RRN[:-1] + full_width[-1], full_width[0] + RRN[1:]):
+            with self.subTest(text=text):
+                self.assertEqual(pd.find_personal_data(text), [])
+
+    def test_numbers_touching_korean_text(self):
+        self.assertEqual(pd.find_personal_data(f"번호{RRN}입니다"), [(1, "korean-resident-number")])
+        self.assertEqual(pd.find_personal_data(f"전화{PHONE}로"), [(1, "korean-mobile-number")])
+
+    def test_home_path_with_non_latin_name(self):
+        for path in ("/home/" + "김철수/app", "C:" + "\\Users\\" + "田中\\app"):
+            with self.subTest(path=path):
+                self.assertEqual(pd.find_personal_data(path), [(1, "home-path")])
+
     def test_emails_are_opt_in(self):
         text = "sangwoo.k@" + "gmail.com"
         self.assertEqual(inspect_blob("a.txt", text.encode()), [])
