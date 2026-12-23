@@ -1,5 +1,10 @@
 # Release history
 
+## Unreleased
+
+- Detect personal data: Korean, Chinese, Taiwanese, Japanese and US ID numbers, payment cards, Korean, Japanese and Chinese mobile numbers, and home folder paths.
+- Add `--emails` to report personal email addresses.
+
 ## 2026-12-23 — Initial release (v0.1.0)
 
 - Scan the staged Git snapshot and output redacted findings.
