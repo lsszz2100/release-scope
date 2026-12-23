@@ -80,3 +80,5 @@ python -m unittest discover -s tests -v
 ```
 
 [Release history](CHANGELOG.md) · [Project activity](docs/ACTIVITY.md) · [Security policy](SECURITY.md)
+
+[Release Ready Kit · Try the Git staging lab](docs/kit.md)

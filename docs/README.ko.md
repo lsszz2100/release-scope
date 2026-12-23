@@ -15,3 +15,5 @@ release-scope --json
 종료 코드 0은 탐지 없음, 1은 검토 필요, 2는 실행 오류입니다. 과거 커밋·의존성 검사 및 코드 리뷰를 함께 진행해야 합니다.
 
 [변경 이력](../CHANGELOG.md)
+
+[Release Ready Kit · Git 스테이징 실습하기](kit.md)

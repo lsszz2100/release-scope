@@ -15,3 +15,5 @@ release-scope --json
 退出码 0 表示未检测到问题，1 表示需要审查，2 表示检查失败。仍需审查历史提交、依赖关系及代码。
 
 [更新记录](../CHANGELOG.md)
+
+[Release Ready Kit · 体验 Git 暂存区实验（英语和韩语）](kit.md)

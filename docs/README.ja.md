@@ -15,3 +15,5 @@ release-scope --json
 終了コード 0 は検出なし、1 は確認が必要、2 は検査エラーです。履歴、依存関係の確認とコードレビューも必要です。
 
 [変更履歴](../CHANGELOG.md)
+
+[Release Ready Kit · Git のステージングを試す（英語・韓国語）](kit.md)
