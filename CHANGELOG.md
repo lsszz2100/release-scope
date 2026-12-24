@@ -1,5 +1,9 @@
 # Release history
 
+## 2026-12-24 — Unreleased
+
+- Report the credential assignment line after blank lines in LF and CRLF files. [Regression tests](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) · 16 tests passed.
+
 ## 2026-12-23 — v0.2.1
 
 - Fix a crash on ID-like numbers written with full-width digits.

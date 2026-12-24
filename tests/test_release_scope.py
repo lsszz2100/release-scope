@@ -14,6 +14,14 @@ class ReleaseScopeTests(unittest.TestCase):
         self.assertEqual(findings, [{"rule": "github-token", "path": "app.py", "line": 2}])
         self.assertNotIn(token.decode(), repr(findings))
 
+    def test_literal_line_after_blank_lines(self):
+        for newline in (b"\n", b"\r\n"):
+            with self.subTest(newline=newline):
+                data = newline.join([b"header", b"", b"  ", b'\tpassword = "' + b"x" * 12 + b'"'])
+                self.assertEqual(inspect_blob("config", data), [
+                    {"rule": "literal-credential", "path": "config", "line": 4}
+                ])
+
     def test_environment_template(self):
         self.assertIsNone(path_rule(".env.example"))
         self.assertEqual(path_rule("app/.env.production"), "environment-file")

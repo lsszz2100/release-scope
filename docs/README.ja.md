@@ -17,3 +17,15 @@ release-scope --json
 [変更履歴](../CHANGELOG.md)
 
 [Release Ready Kit · Git のステージングを試す（英語・韓国語）](kit.md)
+
+## ステージした行番号の確認 (main)
+
+```sh
+pipx install git+https://github.com/lsszz2100/release-scope@main
+mkdir scope-demo && cd scope-demo && git init -q
+printf 'header\n\n  password = "%s"\n' synthetic > sample.txt
+git add sample.txt
+release-scope --json
+```
+
+`literal-credential` → `sample.txt` · `"line": 3` · `exit 1`

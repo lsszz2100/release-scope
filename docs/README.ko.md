@@ -17,3 +17,15 @@ release-scope --json
 [변경 이력](../CHANGELOG.md)
 
 [Release Ready Kit · Git 스테이징 실습하기](kit.md)
+
+## 스테이징한 파일의 줄 번호 확인 (main)
+
+```sh
+pipx install git+https://github.com/lsszz2100/release-scope@main
+mkdir scope-demo && cd scope-demo && git init -q
+printf 'header\n\n  password = "%s"\n' synthetic > sample.txt
+git add sample.txt
+release-scope --json
+```
+
+`literal-credential` → `sample.txt` · `"line": 3` · `exit 1`

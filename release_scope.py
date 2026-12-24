@@ -16,7 +16,7 @@ RULES = {
     "google-api-key": re.compile(rb"\bAIza[A-Za-z0-9_-]{35}\b"),
     "slack-token": re.compile(rb"\bxox[baprs]-[A-Za-z0-9-]{12,}\b"),
     "literal-credential": re.compile(
-        rb'''(?im)^\s*["']?(?:api[_-]?key|access[_-]?token|client[_-]?secret|password|secret[_-]?key)["']?\s*[=:]\s*["'][^"'\r\n]{8,}["']'''
+        rb'''(?im)^[^\S\n]*["']?(?:api[_-]?key|access[_-]?token|client[_-]?secret|password|secret[_-]?key)["']?\s*[=:]\s*["'][^"'\r\n]{8,}["']'''
     ),
 }
 SENSITIVE_FILENAMES = {

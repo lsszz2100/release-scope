@@ -5,3 +5,5 @@
 | Date (KST) | Activity | Validation |
 |---|---|---|
 | 2026-12-23 | Initial open-source release. Implemented staged snapshot inspection, redacted reporting and multilingual documentation. | Six local unit tests passed. |
+
+- 2026-12-24 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) · Fixed credential line numbers after blank lines. 16 tests passed (LF, CRLF).

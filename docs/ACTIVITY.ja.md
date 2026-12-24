@@ -3,3 +3,5 @@
 [English](ACTIVITY.md) · [한국어](ACTIVITY.ko.md) · [简体中文](ACTIVITY.zh.md)
 
 - 2026-12-23: ステージ内容の検査、認証情報を伏せた報告、多言語ドキュメントを初公開。ローカル単体テスト6件に合格。
+
+- 2026-12-24 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) · 空行の後の認証情報の行番号を修正しました。 テスト16件合格 (LF, CRLF).

@@ -17,3 +17,15 @@ release-scope --json
 [更新记录](../CHANGELOG.md)
 
 [Release Ready Kit · 体验 Git 暂存区实验（英语和韩语）](kit.md)
+
+## 核对暂存文件的行号 (main)
+
+```sh
+pipx install git+https://github.com/lsszz2100/release-scope@main
+mkdir scope-demo && cd scope-demo && git init -q
+printf 'header\n\n  password = "%s"\n' synthetic > sample.txt
+git add sample.txt
+release-scope --json
+```
+
+`literal-credential` → `sample.txt` · `"line": 3` · `exit 1`

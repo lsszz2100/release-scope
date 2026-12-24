@@ -82,3 +82,15 @@ python -m unittest discover -s tests -v
 [Release history](CHANGELOG.md) · [Project activity](docs/ACTIVITY.md) · [Security policy](SECURITY.md)
 
 [Release Ready Kit · Try the Git staging lab](docs/kit.md)
+
+## Check a staged line number (main)
+
+```sh
+pipx install git+https://github.com/lsszz2100/release-scope@main
+mkdir scope-demo && cd scope-demo && git init -q
+printf 'header\n\n  password = "%s"\n' synthetic > sample.txt
+git add sample.txt
+release-scope --json
+```
+
+`literal-credential` → `sample.txt` · `"line": 3` · `exit 1`
