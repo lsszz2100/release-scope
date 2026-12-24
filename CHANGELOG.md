@@ -3,6 +3,9 @@
 ## 2026-12-24 — Unreleased
 
 - Report the credential assignment line after blank lines in LF and CRLF files. [Regression tests](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) · 16 tests passed.
+- Detect a payment card written with spaces right after a phone number on the same line.
+- Keep scan time proportional to file size when one very long line holds many numbers.
+- Add optional random-input tests with [Hypothesis](https://hypothesis.readthedocs.io/): `pip install hypothesis`, then run the test suite as usual.
 
 ## 2026-12-23 — v0.2.1
 

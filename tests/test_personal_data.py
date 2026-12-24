@@ -68,6 +68,12 @@ MISSES = [
 
 
 class PersonalDataTests(unittest.TestCase):
+    def test_phone_before_a_spaced_card_does_not_hide_the_card(self):
+        c = card()
+        line = "010 " + "4827 " + "4936 " + " ".join(c[i:i + 4] for i in range(0, 16, 4))
+        rules = {rule for _, rule in pd.find_personal_data(line)}
+        self.assertEqual(rules, {"korean-mobile-number", "payment-card"})
+
     def test_detects_each_kind(self):
         for rule, text in HITS:
             with self.subTest(rule=rule):

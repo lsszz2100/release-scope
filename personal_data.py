@@ -148,6 +148,10 @@ _R = r"(?![\w-]|\.\d)"
 # ASCII only: the validators read ASCII digits, and Korean or Japanese text may
 # touch a number directly without hiding it.
 NUMBER_RULES = [
+    # Phones first: "010 1111 2222 4000 ..." must not start a card at "1111".
+    ("korean-mobile-number", re.compile(
+        r"(?<![\w.-])(?:\+82[ -]?10|010)(?P<p>[ -])\d{4}(?P=p)\d{4}" + _R, re.ASCII), is_mobile),
+    ("japanese-mobile-number", re.compile(_L + r"0[789]0-\d{4}-\d{4}" + _R, re.ASCII), is_mobile),
     ("korean-resident-number", re.compile(_L + r"\d{6}-[1-8]\d{6}" + _R, re.ASCII), is_korean_rrn),
     ("chinese-resident-id", re.compile(_L + r"[1-9]\d{16}[\dXx]" + _R, re.ASCII), is_chinese_id),
     ("taiwanese-national-id", re.compile(_L + r"[A-Z][1289]\d{8}" + _R, re.ASCII), is_taiwan_id),
@@ -156,9 +160,6 @@ NUMBER_RULES = [
     ("payment-card", re.compile(
         _L + r"(?:[2-6]\d{3}(?P<s>[ -]?)\d{4}(?P=s)\d{4}(?P=s)\d{4}|3[47]\d{2}[ -]?\d{6}[ -]?\d{5})" + _R, re.ASCII),
      is_card),
-    ("korean-mobile-number", re.compile(
-        r"(?<![\w.-])(?:\+82[ -]?10|010)(?P<p>[ -])\d{4}(?P=p)\d{4}" + _R, re.ASCII), is_mobile),
-    ("japanese-mobile-number", re.compile(_L + r"0[789]0-\d{4}-\d{4}" + _R, re.ASCII), is_mobile),
     ("chinese-mobile-number", re.compile(_L + r"1[3-9]\d{9}" + _R, re.ASCII), is_cn_mobile),
 ]
 HOME_PATH = re.compile(
@@ -181,15 +182,17 @@ def find_personal_data(text, emails=False):
     run = _DIGIT_RUN.search(text)
     while run:
         number, begin, line = line_at(run.start())
-        taken = []
+        rest = line
         for rule, pattern, valid in NUMBER_RULES:
-            for match in pattern.finditer(line):
-                # Specific rules come first; one number is reported once.
-                if any(match.start() < b and a < match.end() for a, b in taken):
-                    continue
-                if valid(match.group(), line):
-                    taken.append(match.span())
-                    found.add((number, rule))
+            hits = [m.span() for m in pattern.finditer(rest) if valid(m.group(), line)]
+            if hits:
+                found.add((number, rule))
+                # Blank them out: reported once, and cannot hide the next number.
+                pieces, at = [], 0
+                for start, end in hits:
+                    pieces += [rest[at:start], "\0" * (end - start)]
+                    at = end
+                rest = "".join(pieces) + rest[at:]
         run = _DIGIT_RUN.search(text, begin + len(line))
     others = [("home-path", HOME_PATH, is_home_path)]
     if emails:
