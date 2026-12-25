@@ -29,3 +29,12 @@ release-scope --json
 ```
 
 `literal-credential` → `sample.txt` · `"line": 3` · `exit 1`
+
+追加相同的一行并再次暂存，报告应标出第 3 行和第 4 行。
+
+```sh
+last=$(tail -n 1 sample.txt)
+echo "$last" >> sample.txt
+git add sample.txt
+release-scope --json
+```

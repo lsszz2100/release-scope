@@ -5,3 +5,5 @@
 - 2026-12-23: ステージ内容の検査、認証情報を伏せた報告、多言語ドキュメントを初公開。ローカル単体テスト6件に合格。
 
 - 2026-12-24 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) · 空行の後の認証情報の行番号を修正しました。 テスト16件合格 (LF, CRLF).
+
+- 2026-12-25 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — 各ルールで前回の一致位置から改行を数えるようにしました。全21件のテストに合格しました。

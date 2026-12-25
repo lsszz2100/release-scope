@@ -14,6 +14,19 @@ class ReleaseScopeTests(unittest.TestCase):
         self.assertEqual(findings, [{"rule": "github-token", "path": "app.py", "line": 2}])
         self.assertNotIn(token.decode(), repr(findings))
 
+    def test_line_counts_restart_per_rule(self):
+        marker = b"-----BEGIN " + b"PRIVATE KEY-----"
+        assignment = b'password = "' + b"x" * 12 + b'"'
+        data = b"\r\n".join([
+            assignment, assignment.replace(b"x" * 12, b"placeholder"), assignment,
+            marker + b" " + marker, b"", marker,
+        ])
+        findings = inspect_blob("sample", data)
+        self.assertEqual([(f["rule"], f["line"]) for f in findings], [
+            ("private-key", 4), ("private-key", 4), ("private-key", 6),
+            ("literal-credential", 1), ("literal-credential", 3),
+        ])
+
     def test_literal_line_after_blank_lines(self):
         for newline in (b"\n", b"\r\n"):
             with self.subTest(newline=newline):

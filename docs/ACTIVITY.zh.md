@@ -5,3 +5,5 @@
 - 2026-12-23：首次发布 Git 暂存检查、凭据脱敏报告和多语言文档。6 项本地单元测试全部通过。
 
 - 2026-12-24 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) · 修正了空行后凭据的行号。 16 项测试通过 (LF, CRLF).
+
+- 2026-12-25 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — 每条规则都从上次匹配的位置开始计算换行符。21 项测试全部通过。

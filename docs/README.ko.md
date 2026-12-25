@@ -29,3 +29,12 @@ release-scope --json
 ```
 
 `literal-credential` → `sample.txt` · `"line": 3` · `exit 1`
+
+같은 행을 추가하고 다시 스테이징하면 3행과 4행이 표시됩니다.
+
+```sh
+last=$(tail -n 1 sample.txt)
+echo "$last" >> sample.txt
+git add sample.txt
+release-scope --json
+```

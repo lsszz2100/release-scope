@@ -29,3 +29,12 @@ release-scope --json
 ```
 
 `literal-credential` → `sample.txt` · `"line": 3` · `exit 1`
+
+同じ行を追加して再度ステージすると、3行目と4行目が報告されます。
+
+```sh
+last=$(tail -n 1 sample.txt)
+echo "$last" >> sample.txt
+git add sample.txt
+release-scope --json
+```

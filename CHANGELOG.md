@@ -1,5 +1,9 @@
 # Release history
 
+## 2026-12-25 — Unreleased
+
+- Count newlines between credential matches within each rule. All 21 tests passed. [Regression coverage](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py)
+
 ## 2026-12-24 — Unreleased
 
 - Report the credential assignment line after blank lines in LF and CRLF files. [Regression tests](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) · 16 tests passed.

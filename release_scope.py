@@ -48,12 +48,15 @@ def inspect_blob(path, content, size_limit=MAX_BYTES, emails=False):
         findings.append({"rule": "manual-binary-or-large-file-review", "path": path})
         return findings
     for name, expression in RULES.items():
+        line, offset = 1, 0
         for match in expression.finditer(content):
             if name == "literal-credential" and re.search(
                 rb"(?i)(?:example|placeholder|change_me|your[_-]|dummy|<[^>]+>)", match.group()
             ):
                 continue
-            findings.append({"rule": name, "path": path, "line": content.count(b"\n", 0, match.start()) + 1})
+            line += content.count(b"\n", offset, match.start())
+            offset = match.start()
+            findings.append({"rule": name, "path": path, "line": line})
     for line, rule in find_personal_data(content.decode("utf-8", errors="replace"), emails):
         findings.append({"rule": rule, "path": path, "line": line})
     return findings

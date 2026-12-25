@@ -94,3 +94,12 @@ release-scope --json
 ```
 
 `literal-credential` → `sample.txt` · `"line": 3` · `exit 1`
+
+To test multiple matches, append the same line and stage the file again. Expect lines 3 and 4.
+
+```sh
+last=$(tail -n 1 sample.txt)
+echo "$last" >> sample.txt
+git add sample.txt
+release-scope --json
+```
