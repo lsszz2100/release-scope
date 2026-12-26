@@ -38,3 +38,13 @@ echo "$last" >> sample.txt
 git add sample.txt
 release-scope --json
 ```
+
+### Shell · `export`
+
+임시 저장소에서 최신 main 버전으로 실행하면 1행에서 한 건을 찾고 종료 코드 1을 반환합니다.
+
+```sh
+printf 'export API_KEY="%012d"\n' 0 > sample.sh
+git add sample.sh
+release-scope --json
+```

@@ -8,6 +8,14 @@ from release_scope import inspect_blob, path_rule, inspect_staged
 
 
 class ReleaseScopeTests(unittest.TestCase):
+    def test_shell_export(self):
+        value = b"x" * 12
+        data = b'export API_KEY="placeholder"\r\n  export\tAPI_KEY="' + value + b'"'
+        self.assertEqual(inspect_blob("sample.sh", data), [
+            {"rule": "literal-credential", "path": "sample.sh", "line": 2}
+        ])
+        self.assertEqual(inspect_blob("sample.sh", b"exported API_KEY='" + value + b"'"), [])
+
     def test_credentials_without_echo(self):
         token = b"gh" + b"p_" + b"a" * 36
         findings = inspect_blob("app.py", b"first\n" + token)

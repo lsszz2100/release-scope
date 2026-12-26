@@ -38,3 +38,13 @@ echo "$last" >> sample.txt
 git add sample.txt
 release-scope --json
 ```
+
+### Shell · `export`
+
+在临时仓库中运行最新 main 版，预期在第 1 行发现 1 项，退出码为 1。
+
+```sh
+printf 'export API_KEY="%012d"\n' 0 > sample.sh
+git add sample.sh
+release-scope --json
+```

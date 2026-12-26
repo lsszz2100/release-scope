@@ -1,5 +1,9 @@
 # Release history
 
+## 2026-12-26 — Unreleased
+
+- Detect quoted credential assignments after shell `export`. All 22 tests passed. [Tests](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py)
+
 ## 2026-12-25 — Unreleased
 
 - Count newlines between credential matches within each rule. All 21 tests passed. [Regression coverage](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py)

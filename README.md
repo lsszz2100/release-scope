@@ -103,3 +103,13 @@ echo "$last" >> sample.txt
 git add sample.txt
 release-scope --json
 ```
+
+### Shell · `export`
+
+In a disposable repository, run the latest main build. Expect one finding on line 1 and exit code 1.
+
+```sh
+printf 'export API_KEY="%012d"\n' 0 > sample.sh
+git add sample.sh
+release-scope --json
+```

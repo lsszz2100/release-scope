@@ -9,3 +9,5 @@
 - 2026-12-24 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) · Fixed credential line numbers after blank lines. 16 tests passed (LF, CRLF).
 
 - 2026-12-25 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — Count newlines between credential matches within each rule. All 21 tests passed.
+
+- 2026-12-26 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — Detect quoted credential assignments after shell `export`. All 22 tests passed.

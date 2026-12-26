@@ -38,3 +38,13 @@ echo "$last" >> sample.txt
 git add sample.txt
 release-scope --json
 ```
+
+### Shell · `export`
+
+一時リポジトリで最新の main 版を実行すると、1行目に1件検出し、終了コードは1になります。
+
+```sh
+printf 'export API_KEY="%012d"\n' 0 > sample.sh
+git add sample.sh
+release-scope --json
+```

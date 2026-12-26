@@ -7,3 +7,5 @@
 - 2026-12-24 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) · 空行の後の認証情報の行番号を修正しました。 テスト16件合格 (LF, CRLF).
 
 - 2026-12-25 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — 各ルールで前回の一致位置から改行を数えるようにしました。全21件のテストに合格しました。
+
+- 2026-12-26 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — シェルの `export` に続く引用符付きの認証情報の代入を検出。テスト22件に合格。
