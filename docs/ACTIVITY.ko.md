@@ -9,3 +9,5 @@
 - 2026-12-25 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — 규칙별로 직전 일치 지점부터 줄바꿈을 세도록 개선했습니다. 테스트 21개가 통과했습니다.
 
 - 2026-12-26 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — 셸 `export` 뒤의 따옴표로 감싼 인증값 할당을 탐지합니다. 테스트 22개 통과.
+
+- 2026-12-27 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — UTF-8 BOM 뒤 첫 줄의 자격 증명 탐지 누락을 수정했습니다. 테스트 23개가 통과했습니다.

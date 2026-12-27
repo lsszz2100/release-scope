@@ -8,6 +8,14 @@ from release_scope import inspect_blob, path_rule, inspect_staged
 
 
 class ReleaseScopeTests(unittest.TestCase):
+    def test_utf8_bom_only_at_start(self):
+        bom = b"\xef\xbb\xbf"
+        assignment = b'password="' + b"x" * 12 + b'"'
+        self.assertEqual(inspect_blob("config", bom + assignment), [
+            {"rule": "literal-credential", "path": "config", "line": 1}
+        ])
+        self.assertEqual(inspect_blob("config", b"prefix" + bom + assignment), [])
+
     def test_shell_export(self):
         value = b"x" * 12
         data = b'export API_KEY="placeholder"\r\n  export\tAPI_KEY="' + value + b'"'

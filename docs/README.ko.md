@@ -48,3 +48,13 @@ printf 'export API_KEY="%012d"\n' 0 > sample.sh
 git add sample.sh
 release-scope --json
 ```
+
+### UTF-8 BOM · main
+
+main에서 설치한 CLI로 임시 Git 저장소에서 실행하세요. 1행에서 한 건을 탐지하고 종료 코드 1을 반환합니다.
+
+```sh
+printf '\357\273\277password="%012d"\n' 0 > sample.ini
+git add sample.ini
+release-scope --json
+```

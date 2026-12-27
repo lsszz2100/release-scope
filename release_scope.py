@@ -47,14 +47,15 @@ def inspect_blob(path, content, size_limit=MAX_BYTES, emails=False):
     if len(content) > size_limit or b"\x00" in content:
         findings.append({"rule": "manual-binary-or-large-file-review", "path": path})
         return findings
+    credential_content = content.removeprefix(b"\xef\xbb\xbf")
     for name, expression in RULES.items():
         line, offset = 1, 0
-        for match in expression.finditer(content):
+        for match in expression.finditer(credential_content):
             if name == "literal-credential" and re.search(
                 rb"(?i)(?:example|placeholder|change_me|your[_-]|dummy|<[^>]+>)", match.group()
             ):
                 continue
-            line += content.count(b"\n", offset, match.start())
+            line += credential_content.count(b"\n", offset, match.start())
             offset = match.start()
             findings.append({"rule": name, "path": path, "line": line})
     for line, rule in find_personal_data(content.decode("utf-8", errors="replace"), emails):

@@ -1,5 +1,9 @@
 # Release history
 
+## 2026-12-27 — Unreleased
+
+- Fixed missed first-line credentials in UTF-8 files with a BOM. All 23 tests passed. [Regression test](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py)
+
 ## 2026-12-26 — Unreleased
 
 - Detect quoted credential assignments after shell `export`. All 22 tests passed. [Tests](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py)

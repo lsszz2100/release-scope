@@ -48,3 +48,13 @@ printf 'export API_KEY="%012d"\n' 0 > sample.sh
 git add sample.sh
 release-scope --json
 ```
+
+### UTF-8 BOM · main
+
+main からインストールした CLI を一時的な Git リポジトリで実行します。1 行目で 1 件検出し、終了コードは 1 です。
+
+```sh
+printf '\357\273\277password="%012d"\n' 0 > sample.ini
+git add sample.ini
+release-scope --json
+```

@@ -9,3 +9,5 @@
 - 2026-12-25 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — 各ルールで前回の一致位置から改行を数えるようにしました。全21件のテストに合格しました。
 
 - 2026-12-26 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — シェルの `export` に続く引用符付きの認証情報の代入を検出。テスト22件に合格。
+
+- 2026-12-27 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — UTF-8 BOM 直後の認証情報を見逃す問題を修正しました。全23件のテストに合格しました。

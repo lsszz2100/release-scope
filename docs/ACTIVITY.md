@@ -11,3 +11,5 @@
 - 2026-12-25 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — Count newlines between credential matches within each rule. All 21 tests passed.
 
 - 2026-12-26 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — Detect quoted credential assignments after shell `export`. All 22 tests passed.
+
+- 2026-12-27 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — Fixed missed first-line credentials in UTF-8 files with a BOM. All 23 tests passed.

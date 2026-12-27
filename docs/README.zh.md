@@ -48,3 +48,13 @@ printf 'export API_KEY="%012d"\n' 0 > sample.sh
 git add sample.sh
 release-scope --json
 ```
+
+### UTF-8 BOM · main
+
+在临时 Git 仓库中使用从 main 安装的 CLI。预期在第 1 行报告一项，退出码为 1。
+
+```sh
+printf '\357\273\277password="%012d"\n' 0 > sample.ini
+git add sample.ini
+release-scope --json
+```

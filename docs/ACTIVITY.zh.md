@@ -9,3 +9,5 @@
 - 2026-12-25 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — 每条规则都从上次匹配的位置开始计算换行符。21 项测试全部通过。
 
 - 2026-12-26 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — 检测 shell 的 `export` 后用引号括起的凭据赋值。22 项测试全部通过。
+
+- 2026-12-27 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — 修复了 UTF-8 BOM 后首行凭据漏报的问题。全部 23 项测试通过。

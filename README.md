@@ -113,3 +113,13 @@ printf 'export API_KEY="%012d"\n' 0 > sample.sh
 git add sample.sh
 release-scope --json
 ```
+
+### UTF-8 BOM · main
+
+Run this in a disposable Git repository with the CLI installed from main. Expect one finding on line 1 and exit code 1.
+
+```sh
+printf '\357\273\277password="%012d"\n' 0 > sample.ini
+git add sample.ini
+release-scope --json
+```
