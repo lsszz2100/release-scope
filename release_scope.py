@@ -48,6 +48,8 @@ def inspect_blob(path, content, size_limit=MAX_BYTES, emails=False):
         findings.append({"rule": "manual-binary-or-large-file-review", "path": path})
         return findings
     credential_content = content.removeprefix(b"\xef\xbb\xbf")
+    if b"\r" in credential_content:
+        credential_content = credential_content.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
     for name, expression in RULES.items():
         line, offset = 1, 0
         for match in expression.finditer(credential_content):

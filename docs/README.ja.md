@@ -58,3 +58,13 @@ printf '\357\273\277password="%012d"\n' 0 > sample.ini
 git add sample.ini
 release-scope --json
 ```
+
+### CR / CRLF / LF · main
+
+仮想環境で main から `python3 -m pip install .` を実行し、空の Git リポジトリで試してください。2行目と4行目が表示され、終了コードは1です。
+
+```sh
+printf 'header\rpassword="%012d"\r\n\npassword="%012d"\n' 0 0 > sample.ini
+git add sample.ini
+release-scope --json
+```

@@ -11,3 +11,5 @@
 - 2026-12-26 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — 检测 shell 的 `export` 后用引号括起的凭据赋值。22 项测试全部通过。
 
 - 2026-12-27 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — 修复了 UTF-8 BOM 后首行凭据漏报的问题。全部 23 项测试通过。
+
+- 2026-12-28 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — 修复了混用 CR、CRLF 和 LF 时的凭据漏报和行号错误。全部 24 项测试通过。

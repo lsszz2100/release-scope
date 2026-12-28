@@ -8,6 +8,14 @@ from release_scope import inspect_blob, path_rule, inspect_staged
 
 
 class ReleaseScopeTests(unittest.TestCase):
+    def test_mixed_line_endings(self):
+        assignment = b'password="' + b"x" * 12 + b'"'
+        data = b"header\r" + assignment + b"\r\n\n" + assignment
+        self.assertEqual(inspect_blob("config", data), [
+            {"rule": "literal-credential", "path": "config", "line": n}
+            for n in (2, 4)
+        ])
+
     def test_utf8_bom_only_at_start(self):
         bom = b"\xef\xbb\xbf"
         assignment = b'password="' + b"x" * 12 + b'"'

@@ -123,3 +123,13 @@ printf '\357\273\277password="%012d"\n' 0 > sample.ini
 git add sample.ini
 release-scope --json
 ```
+
+### CR / CRLF / LF · main
+
+Install from main with `python3 -m pip install .` in a virtual environment. In an empty Git repository, expect lines 2 and 4 and exit code 1.
+
+```sh
+printf 'header\rpassword="%012d"\r\n\npassword="%012d"\n' 0 0 > sample.ini
+git add sample.ini
+release-scope --json
+```

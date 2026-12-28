@@ -58,3 +58,13 @@ printf '\357\273\277password="%012d"\n' 0 > sample.ini
 git add sample.ini
 release-scope --json
 ```
+
+### CR / CRLF / LF · main
+
+가상 환경에서 main 소스를 `python3 -m pip install .`로 설치한 뒤 빈 Git 저장소에서 실행하세요. 2행과 4행이 표시되고 종료 코드는 1입니다.
+
+```sh
+printf 'header\rpassword="%012d"\r\n\npassword="%012d"\n' 0 0 > sample.ini
+git add sample.ini
+release-scope --json
+```

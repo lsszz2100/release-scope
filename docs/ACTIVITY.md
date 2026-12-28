@@ -13,3 +13,5 @@
 - 2026-12-26 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — Detect quoted credential assignments after shell `export`. All 22 tests passed.
 
 - 2026-12-27 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — Fixed missed first-line credentials in UTF-8 files with a BOM. All 23 tests passed.
+
+- 2026-12-28 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — Fixed missed credentials and wrong line numbers with mixed CR, CRLF and LF. All 24 tests passed.

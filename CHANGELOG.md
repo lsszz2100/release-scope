@@ -1,5 +1,9 @@
 # Release history
 
+## 2026-12-28 — Unreleased
+
+- Fixed missed credentials and wrong line numbers with mixed CR, CRLF and LF. All 24 tests passed. [Regression test](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py)
+
 ## 2026-12-27 — Unreleased
 
 - Fixed missed first-line credentials in UTF-8 files with a BOM. All 23 tests passed. [Regression test](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py)

@@ -58,3 +58,13 @@ printf '\357\273\277password="%012d"\n' 0 > sample.ini
 git add sample.ini
 release-scope --json
 ```
+
+### CR / CRLF / LF · main
+
+在虚拟环境中从 main 源码目录运行 `python3 -m pip install .`，然后在空 Git 仓库中测试。应报告第 2 和第 4 行，退出码为 1。
+
+```sh
+printf 'header\rpassword="%012d"\r\n\npassword="%012d"\n' 0 0 > sample.ini
+git add sample.ini
+release-scope --json
+```
