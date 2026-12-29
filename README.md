@@ -7,6 +7,7 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-15803D)](LICENSE)
 [![Latest release](https://img.shields.io/github/v/release/lsszz2100/release-scope)](https://github.com/lsszz2100/release-scope/releases)
+[![CI](https://github.com/lsszz2100/release-scope/actions/workflows/ci.yml/badge.svg)](https://github.com/lsszz2100/release-scope/actions/workflows/ci.yml)
 
 [English](README.md) · [한국어](docs/README.ko.md) · [日本語](docs/README.ja.md) · [简体中文](docs/README.zh.md)
 
