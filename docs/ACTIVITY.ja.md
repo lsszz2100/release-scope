@@ -13,3 +13,5 @@
 - 2026-12-27 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — UTF-8 BOM 直後の認証情報を見逃す問題を修正しました。全23件のテストに合格しました。
 
 - 2026-12-28 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — CR・CRLF・LF 混在時の認証情報の検出漏れと行番号のずれを修正。全24件のテストに合格。
+
+- 2026-12-29 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — v0.3.0: コミット範囲 `--range A..B`・`A...B` と `--all` 検査モード、`--install-hook`・`--uninstall-hook` コミット前フック、サブディレクトリからのリポジトリ相対パスを追加。全34件のテストに合格。

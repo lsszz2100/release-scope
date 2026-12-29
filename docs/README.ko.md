@@ -14,6 +14,25 @@ release-scope --json
 
 종료 코드 0은 탐지 없음, 1은 검토 필요, 2는 실행 오류입니다. 과거 커밋·의존성 검사 및 코드 리뷰를 함께 진행해야 합니다.
 
+## 검사 대상
+
+| 명령 | 범위 |
+| --- | --- |
+| `release-scope` | 스테이징한 스냅샷 — 다음 커밋에 들어갈 내용 |
+| `release-scope --range origin/main..HEAD` | 커밋 범위에서 바뀐 파일을 끝 커밋의 트리에서 읽어 검사 — 곧 병합할 브랜치·풀 리퀘스트 |
+| `release-scope --all` | `HEAD`가 추적하는 모든 파일 — 비공개 저장소를 공개로 바꾸기 전에 한 번 실행 |
+
+`--range`는 `A..B`(두 끝 비교)와 `A...B`(공통 조상 기준)를 받습니다. 삭제된 경로는 모든 모드에서 건너뛰고 추가·복사·수정·이름 변경·타입 변경 경로를 검사합니다.
+
+### 커밋 전 훅
+
+```sh
+release-scope --install-hook      # .git/hooks/pre-commit을 쓰고 실행 권한 부여
+release-scope --uninstall-hook    # 이 도구가 설치한 훅만 제거
+```
+
+훅은 스테이징한 스냅샷에 `release-scope`를 실행해 탐지가 있으면 커밋을 막습니다(종료 코드 1). release-scope가 설치하지 않은 `pre-commit` 훅은 건드리지 않고 종료 코드 2로 끝납니다. `--force`를 붙이면 기존 훅을 `pre-commit.pre-release-scope`로 보관한 뒤 새 훅을 설치합니다.
+
 [변경 이력](../CHANGELOG.md)
 
 [Release Ready Kit · Git 스테이징 실습하기](kit.md)

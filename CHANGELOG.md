@@ -1,5 +1,12 @@
 # Release history
 
+## 2026-12-29 — v0.3.0
+
+- `--range A..B` and `--range A...B`: inspect the files changed in a commit range (for example a pull request) from the tree at the end commit, instead of the staged snapshot.
+- `--all`: inspect every file tracked in `HEAD` — run it once before making a private repository public.
+- `--install-hook` / `--uninstall-hook`: install or remove a pre-commit hook that runs `release-scope` on staged changes. An existing hook is refused unless `--force` keeps it as `pre-commit.pre-release-scope`.
+- Fixed staged checks run from a subdirectory: paths are now repository-relative and match `git diff`. All 34 tests passed (including 3 optional Hypothesis property tests).
+
 ## 2026-12-28 — Unreleased
 
 - Fixed missed credentials and wrong line numbers with mixed CR, CRLF and LF. All 24 tests passed. [Regression test](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py)

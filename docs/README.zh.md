@@ -14,6 +14,25 @@ release-scope --json
 
 退出码 0 表示未检测到问题，1 表示需要审查，2 表示检查失败。仍需审查历史提交、依赖关系及代码。
 
+## 检查范围
+
+| 命令 | 范围 |
+| --- | --- |
+| `release-scope` | 暂存区快照——下一次提交将要发布的内容 |
+| `release-scope --range origin/main..HEAD` | 在提交范围内改动的文件，从末端提交的树中读取——即将合并的分支或 Pull Request |
+| `release-scope --all` | `HEAD` 跟踪的所有文件——把私有仓库转为公开前运行一次 |
+
+`--range` 接受 `A..B`（比较两个端点）和 `A...B`（从合并基点比较）。所有模式都会跳过已删除的路径，只检查新增、复制、修改、重命名和类型变更的路径。
+
+### 提交前钩子
+
+```sh
+release-scope --install-hook      # 写入 .git/hooks/pre-commit 并赋予可执行权限
+release-scope --uninstall-hook    # 只删除本工具安装的钩子
+```
+
+钩子会对暂存快照运行 `release-scope`，一旦发现问题就阻止提交（退出码 1）。由其他工具创建的 `pre-commit` 钩子不会被改动，命令以退出码 2 结束；加上 `--force` 会把原钩子保存为 `pre-commit.pre-release-scope` 后再安装 release-scope 钩子。
+
 [更新记录](../CHANGELOG.md)
 
 [Release Ready Kit · 体验 Git 暂存区实验（英语和韩语）](kit.md)

@@ -14,6 +14,25 @@ release-scope --json
 
 終了コード 0 は検出なし、1 は確認が必要、2 は検査エラーです。履歴、依存関係の確認とコードレビューも必要です。
 
+## 検査の対象
+
+| コマンド | 範囲 |
+| --- | --- |
+| `release-scope` | ステージ済みスナップショット — 次のコミットに入る内容 |
+| `release-scope --range origin/main..HEAD` | コミット範囲で変わったファイルを末尾コミットのツリーから読み取り検査 — これからマージするブランチ・PR |
+| `release-scope --all` | `HEAD` が追跡するすべてのファイル — 非公開リポジトリを公開する前に一度実行 |
+
+`--range` は `A..B`（両端を比較）と `A...B`（マージベースから比較）を受け付けます。削除されたパスはどのモードでも除外し、追加・コピー・変更・リネーム・タイプ変更されたパスを検査します。
+
+### コミット前フック
+
+```sh
+release-scope --install-hook      # .git/hooks/pre-commit を書き込み、実行権限を付与
+release-scope --uninstall-hook    # このツールがインストールしたフックだけを削除
+```
+
+フックはステージ済みのスナップショットに `release-scope` を実行し、検出があればコミットを止めます（終了コード 1）。release-scope が作成していない `pre-commit` フックは変更せず、終了コード 2 で終了します。`--force` を付けると既存フックを `pre-commit.pre-release-scope` に保存してから新しいフックをインストールします。
+
 [変更履歴](../CHANGELOG.md)
 
 [Release Ready Kit · Git のステージングを試す（英語・韓国語）](kit.md)

@@ -13,3 +13,5 @@
 - 2026-12-27 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — UTF-8 BOM 뒤 첫 줄의 자격 증명 탐지 누락을 수정했습니다. 테스트 23개가 통과했습니다.
 
 - 2026-12-28 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — CR·CRLF·LF 혼용 시 자격 증명 누락과 행 번호 오류를 수정했습니다. 테스트 24건 통과.
+
+- 2026-12-29 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — v0.3.0: 커밋 범위 `--range A..B`·`A...B`와 `--all` 검사 모드를 추가하고, `--install-hook`·`--uninstall-hook` 커밋 전 훅을 넣었으며, 하위 폴더에서도 저장소 기준 상대 경로를 쓰도록 고쳤습니다. 테스트 34건 통과.

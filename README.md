@@ -41,6 +41,30 @@ Use `--json` for structured results.
 | 1 | Review required |
 | 2 | Inspection failed |
 
+## What to inspect
+
+| Command | Scope |
+| --- | --- |
+| `release-scope` | The staged snapshot — what your next commit would publish |
+| `release-scope --range origin/main..HEAD` | Files changed in a commit range, read from the tree at the end commit — the branch or pull request you are about to merge |
+| `release-scope --all` | Every file tracked in `HEAD` — run it once before making a private repository public |
+
+`--range` takes `A..B` (compare the two tips) or `A...B` (compare from the merge base).
+Deleted paths are skipped in every mode; added, copied, modified, renamed and type-changed
+paths are inspected.
+
+### Pre-commit hook
+
+```sh
+release-scope --install-hook      # writes .git/hooks/pre-commit and marks it executable
+release-scope --uninstall-hook    # removes only the hook it installed
+```
+
+The hook runs `release-scope` on the staged snapshot and blocks the commit (exit 1) when it
+finds something. A `pre-commit` hook that release-scope did not write is left untouched and
+the command exits 2; add `--force` to keep it as `pre-commit.pre-release-scope` and install
+the release-scope hook in its place.
+
 ## Personal data
 
 Keys are not the only thing that gets published by accident. Staged text is also checked for:

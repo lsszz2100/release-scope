@@ -15,3 +15,5 @@
 - 2026-12-27 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — Fixed missed first-line credentials in UTF-8 files with a BOM. All 23 tests passed.
 
 - 2026-12-28 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — Fixed missed credentials and wrong line numbers with mixed CR, CRLF and LF. All 24 tests passed.
+
+- 2026-12-29 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — v0.3.0: added `--range A..B` / `A...B` and `--all` inspection modes, `--install-hook` / `--uninstall-hook` pre-commit hook, repository-relative paths from subdirectories. All 34 tests passed.
