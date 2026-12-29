@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Optional property-test dependency
+        run: python -m pip install hypothesis
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: CLI smoke test (range, all, hook)
+        run: |
+          python -m pip install .
+          mkdir /tmp/rs-demo && cd /tmp/rs-demo
+          git init -q
+          git config user.email ci@example.invalid
+          git config user.name CI
+          printf 'hello\n' > README.md
+          git add README.md && git commit -q -m init
+          printf 'password="%s"\n' syntheticvalue > sample.txt
+          git add sample.txt && git commit -q -m "add sample"
+          status=0; release-scope --range HEAD~1..HEAD --json > range.json || status=$?
+          test "$status" -eq 1
+          grep -q '"rule": "literal-credential"' range.json
+          status=0; release-scope --all --json > all.json || status=$?
+          test "$status" -eq 1
+          grep -q '"rule": "literal-credential"' all.json
+          release-scope --install-hook
+          test -x .git/hooks/pre-commit
+          release-scope --uninstall-hook
+          test ! -e .git/hooks/pre-commit
