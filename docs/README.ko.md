@@ -87,3 +87,9 @@ printf 'header\rpassword="%012d"\r\n\npassword="%012d"\n' 0 0 > sample.ini
 git add sample.ini
 release-scope --json
 ```
+
+테스트용 임시 저장소에서 전역 Git 설정을 격리했습니다. 전역 훅으로 실패하던 9건이 통과했습니다.
+
+```sh
+python3 -m unittest discover -s tests
+```

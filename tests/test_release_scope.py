@@ -5,6 +5,7 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from release_scope import (
     BACKUP_SUFFIX,
@@ -123,6 +124,10 @@ class RepositoryTestCase(unittest.TestCase):
     """Run each test inside a fresh temporary Git repository."""
 
     def setUp(self):
+        # Keep user hooks and signing preferences out of disposable repositories.
+        config = patch.dict(os.environ, GIT_CONFIG_GLOBAL=os.devnull)
+        config.start()
+        self.addCleanup(config.stop)
         self.previous = Path.cwd()
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)

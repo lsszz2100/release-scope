@@ -158,3 +158,9 @@ printf 'header\rpassword="%012d"\r\n\npassword="%012d"\n' 0 0 > sample.ini
 git add sample.ini
 release-scope --json
 ```
+
+Temporary Git repositories now ignore global Git settings during tests. A global hook previously broke nine tests.
+
+```sh
+python3 -m unittest discover -s tests
+```

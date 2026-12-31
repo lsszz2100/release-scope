@@ -1,5 +1,9 @@
 # Release history
 
+## 2026-12-31 — Unreleased
+
+- Isolate temporary Git repositories from global hooks and signing settings during regression tests.
+
 ## 2026-12-29 — v0.3.0
 
 - `--range A..B` and `--range A...B`: inspect the files changed in a commit range (for example a pull request) from the tree at the end commit, instead of the staged snapshot.

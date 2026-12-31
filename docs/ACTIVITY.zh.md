@@ -15,3 +15,5 @@
 - 2026-12-28 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — 修复了混用 CR、CRLF 和 LF 时的凭据漏报和行号错误。全部 24 项测试通过。
 
 - 2026-12-29 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — v0.3.0：新增提交范围 `--range A..B`·`A...B` 和 `--all` 检查模式、`--install-hook`·`--uninstall-hook` 提交前钩子、子目录下使用仓库相对路径。全部 34 项测试通过。
+
+- 2026-12-31 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — 测试用临时仓库现已隔离 Git 全局配置，原先因钩子失败的 9 项测试均已通过。 31 项通过，3 项跳过.

@@ -15,3 +15,5 @@
 - 2026-12-28 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — CR·CRLF·LF 혼용 시 자격 증명 누락과 행 번호 오류를 수정했습니다. 테스트 24건 통과.
 
 - 2026-12-29 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — v0.3.0: 커밋 범위 `--range A..B`·`A...B`와 `--all` 검사 모드를 추가하고, `--install-hook`·`--uninstall-hook` 커밋 전 훅을 넣었으며, 하위 폴더에서도 저장소 기준 상대 경로를 쓰도록 고쳤습니다. 테스트 34건 통과.
+
+- 2026-12-31 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — 테스트용 임시 저장소에서 전역 Git 설정을 격리했습니다. 전역 훅으로 실패하던 9건이 통과했습니다. 31건 통과, 3건 건너뜀.

@@ -87,3 +87,9 @@ printf 'header\rpassword="%012d"\r\n\npassword="%012d"\n' 0 0 > sample.ini
 git add sample.ini
 release-scope --json
 ```
+
+テスト用の一時リポジトリで Git のグローバル設定を分離し、フックで失敗した9件が通りました。
+
+```sh
+python3 -m unittest discover -s tests
+```
