@@ -93,3 +93,12 @@ release-scope --json
 ```sh
 python3 -m unittest discover -s tests
 ```
+
+## Git index / HEAD
+
+소스 저장소에서 스테이징한 파일이 없으면 첫 명령은 0개, 두 번째는 HEAD에서 추적하는 경로 전체를 검사합니다.
+
+~~~sh
+python3 release_scope.py
+python3 release_scope.py --all
+~~~

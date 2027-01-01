@@ -228,8 +228,13 @@ def main(argv=None):
         for finding in findings:
             location = finding["path"] + (f":{finding['line']}" if "line" in finding else "")
             print(f"{finding['rule']}: {location!r}")
-        scope = "staged" if args.range_spec is None and not args.all else "changed"
-        print(f"Checked {count} {scope} paths; {len(findings)} findings.")
+        scope = "changed" if args.range_spec is not None else "staged"
+        if args.all:
+            scope = "tracked"
+        paths = "path" if count == 1 else "paths"
+        snapshot = " in HEAD" if args.all else ""
+        results = "finding" if len(findings) == 1 else "findings"
+        print(f"Checked {count} {scope} {paths}{snapshot}; {len(findings)} {results}.")
     return 1 if findings else 0
 
 

@@ -1,6 +1,8 @@
 # Release history
 
-## 2026-12-31 — Unreleased
+## 2027-01-01 — Unreleased
+
+- Label --all results as tracked paths in HEAD and use singular nouns for counts of one. JSON and exit codes are unchanged.
 
 - Isolate temporary Git repositories from global hooks and signing settings during regression tests.
 

@@ -17,3 +17,5 @@
 - 2026-12-29 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — v0.3.0: コミット範囲 `--range A..B`・`A...B` と `--all` 検査モード、`--install-hook`・`--uninstall-hook` コミット前フック、サブディレクトリからのリポジトリ相対パスを追加。全34件のテストに合格。
 
 - 2026-12-31 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — テスト用の一時リポジトリで Git のグローバル設定を分離し、フックで失敗した9件が通りました。 31件成功、3件スキップ.
+
+- 2027-01-01 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/release_scope.py) — HEAD の全追跡パスを変更パスと表示する誤りを修正しました。 unittest ✅ 31 · ⏭ 3 (Hypothesis)

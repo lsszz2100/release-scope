@@ -216,7 +216,16 @@ class RangeAndAllTests(RepositoryTestCase):
         self.assertIn('"rule": "github-token"', out)
         code, out, _ = self.run_main("--all")
         self.assertEqual(code, 1)
-        self.assertIn("Checked 2 changed paths; 1 findings.", out)
+        self.assertIn("Checked 2 tracked paths in HEAD; 1 finding.", out)
+        self.assertNotIn(TOKEN.decode(), out)
+        for args, expected in [
+            ([], "Checked 0 staged paths; 0 findings."),
+            (["--range", "HEAD~1..HEAD"], "Checked 1 changed path; 0 findings."),
+        ]:
+            with self.subTest(args=args):
+                code, out, _ = self.run_main(*args)
+                self.assertEqual(code, 0)
+                self.assertEqual(out.strip(), expected)
 
     def test_subdirectory_uses_repository_relative_paths(self):
         stage_file("README.md", "hello\n")

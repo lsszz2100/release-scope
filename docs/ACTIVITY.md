@@ -19,3 +19,5 @@
 - 2026-12-29 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — v0.3.0: added `--range A..B` / `A...B` and `--all` inspection modes, `--install-hook` / `--uninstall-hook` pre-commit hook, repository-relative paths from subdirectories. All 34 tests passed.
 
 - 2026-12-31 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — Temporary Git repositories now ignore global Git settings during tests. A global hook previously broke nine tests. 31 passed, 3 skipped.
+
+- 2027-01-01 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/release_scope.py) — Corrected the misleading “changed” label for full HEAD scans. unittest ✅ 31 · ⏭ 3 (Hypothesis)

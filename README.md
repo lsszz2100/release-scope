@@ -164,3 +164,12 @@ Temporary Git repositories now ignore global Git settings during tests. A global
 ```sh
 python3 -m unittest discover -s tests
 ```
+
+## Git index / HEAD
+
+In a checkout with nothing staged, the first command checks zero paths. The second still checks every tracked path in HEAD.
+
+~~~sh
+python3 release_scope.py
+python3 release_scope.py --all
+~~~

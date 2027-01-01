@@ -93,3 +93,12 @@ release-scope --json
 ```sh
 python3 -m unittest discover -s tests
 ```
+
+## Git index / HEAD
+
+在源码仓库中没有暂存文件时，第一条命令检查零条路径，第二条仍检查 HEAD 中的所有跟踪路径。
+
+~~~sh
+python3 release_scope.py
+python3 release_scope.py --all
+~~~

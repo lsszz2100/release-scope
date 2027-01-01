@@ -93,3 +93,12 @@ release-scope --json
 ```sh
 python3 -m unittest discover -s tests
 ```
+
+## Git index / HEAD
+
+ソースリポジトリでステージしたファイルがなければ最初のコマンドは 0 件、次のコマンドは HEAD の全追跡パスを検査します。
+
+~~~sh
+python3 release_scope.py
+python3 release_scope.py --all
+~~~
