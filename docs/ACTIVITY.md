@@ -21,3 +21,5 @@
 - 2026-12-31 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — Temporary Git repositories now ignore global Git settings during tests. A global hook previously broke nine tests. 31 passed, 3 skipped.
 
 - 2027-01-01 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/release_scope.py) — Corrected the misleading “changed” label for full HEAD scans. unittest ✅ 31 · ⏭ 3 (Hypothesis)
+
+- 2027-01-02 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — From a subdirectory, the default scan checks staged files across the repository. Paths start at the repository root. unittest ✅ 32 · ⏭ 3 (Hypothesis)

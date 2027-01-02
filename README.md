@@ -173,3 +173,11 @@ In a checkout with nothing staged, the first command checks zero paths. The seco
 python3 release_scope.py
 python3 release_scope.py --all
 ~~~
+
+### Staged files (main)
+
+From a subdirectory, the default scan checks staged files across the repository. Paths start at the repository root.
+
+```sh
+python3 "$(git rev-parse --show-toplevel)/release_scope.py"
+```

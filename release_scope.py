@@ -75,7 +75,7 @@ def _inspect_object(path, object_id, emails=False):
 def inspect_staged(emails=False):
     changed = set(git("diff", "--cached", "--no-ext-diff", "--name-only", "-z", "--diff-filter=ACMRTU").split(b"\x00"))
     findings = []
-    for entry in git("ls-files", "--stage", "--full-name", "-z").split(b"\x00"):
+    for entry in git("ls-files", "--stage", "--full-name", "-z", "--", ":/").split(b"\x00"):
         if not entry:
             continue
         meta, path_bytes = entry.split(b"\t", 1)

@@ -1,5 +1,9 @@
 # Release history
 
+## 2027-01-02 — Unreleased
+
+- Include staged paths outside the current subdirectory. A two-file regression now reports the sibling fixture once.
+
 ## 2027-01-01 — Unreleased
 
 - Label --all results as tracked paths in HEAD and use singular nouns for counts of one. JSON and exit codes are unchanged.

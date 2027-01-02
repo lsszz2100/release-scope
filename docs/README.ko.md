@@ -102,3 +102,11 @@ python3 -m unittest discover -s tests
 python3 release_scope.py
 python3 release_scope.py --all
 ~~~
+
+### 스테이지 파일 (main)
+
+하위 폴더에서 실행해도 기본 검사는 저장소 전체의 스테이지 파일을 확인합니다. 경로는 저장소 루트 기준입니다.
+
+```sh
+python3 "$(git rev-parse --show-toplevel)/release_scope.py"
+```

@@ -102,3 +102,11 @@ python3 -m unittest discover -s tests
 python3 release_scope.py
 python3 release_scope.py --all
 ~~~
+
+### 暂存文件 (main)
+
+在子目录中运行时，默认检查仍覆盖整个仓库的暂存文件。路径相对于仓库根目录。
+
+```sh
+python3 "$(git rev-parse --show-toplevel)/release_scope.py"
+```

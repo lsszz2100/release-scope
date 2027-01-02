@@ -19,3 +19,5 @@
 - 2026-12-31 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — テスト用の一時リポジトリで Git のグローバル設定を分離し、フックで失敗した9件が通りました。 31件成功、3件スキップ.
 
 - 2027-01-01 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/release_scope.py) — HEAD の全追跡パスを変更パスと表示する誤りを修正しました。 unittest ✅ 31 · ⏭ 3 (Hypothesis)
+
+- 2027-01-02 · [Release Scope](https://github.com/lsszz2100/release-scope/blob/main/tests/test_release_scope.py) — サブディレクトリから実行しても、既定の検査はリポジトリ全体のステージ済みファイルを対象にします。パスはルートからの相対表記です。 unittest ✅ 32 · ⏭ 3 (Hypothesis)

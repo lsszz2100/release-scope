@@ -102,3 +102,11 @@ python3 -m unittest discover -s tests
 python3 release_scope.py
 python3 release_scope.py --all
 ~~~
+
+### ステージ済みファイル (main)
+
+サブディレクトリから実行しても、既定の検査はリポジトリ全体のステージ済みファイルを対象にします。パスはルートからの相対表記です。
+
+```sh
+python3 "$(git rev-parse --show-toplevel)/release_scope.py"
+```

@@ -145,6 +145,14 @@ class RepositoryTestCase(unittest.TestCase):
 
 
 class RangeAndAllTests(RepositoryTestCase):
+    def test_staged_from_subdirectory_includes_siblings(self):
+        stage_file("app/readme.txt", "hello")
+        stage_file("other/example.txt", TOKEN)
+        os.chdir("app")
+        self.assertEqual(inspect_staged(), (
+            [{"rule": "github-token", "path": "other/example.txt", "line": 1}], 2,
+        ))
+
     def test_range_reports_changes_between_commits(self):
         stage_file("README.md", "hello\n")
         commit("init")
