@@ -2,6 +2,8 @@
 
 [English](../README.md) · [한국어](README.ko.md) · [日本語](README.ja.md)
 
+[![GitHub stars](https://img.shields.io/github/stars/lsszz2100/release-scope?style=social)](https://github.com/lsszz2100/release-scope/stargazers)
+
 用于发布前检查 Git 暂存内容的轻量工具。检测常见密钥格式、敏感文件名以及需要人工审查的文件。无需外部依赖，不输出检测到的凭据值。
 
 ```sh
@@ -110,3 +112,5 @@ python3 release_scope.py --all
 ```sh
 python3 "$(git rev-parse --show-toplevel)/release_scope.py"
 ```
+
+⭐ 如果 Release Scope 在发布前帮你挡住了问题，欢迎给仓库点个 [Star](https://github.com/lsszz2100/release-scope/stargazers)，也欢迎 Issue 和建议。

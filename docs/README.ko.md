@@ -2,6 +2,8 @@
 
 [English](../README.md) · [日本語](README.ja.md) · [简体中文](README.zh.md)
 
+[![GitHub stars](https://img.shields.io/github/stars/lsszz2100/release-scope?style=social)](https://github.com/lsszz2100/release-scope/stargazers)
+
 Git 공개 전 검사 도구입니다. 커밋 예정인 인덱스의 실제 파일을 읽어 비밀키 패턴, 민감 파일명, 수동 검토가 필요한 파일을 보고합니다. 외부 의존성이 없으며 탐지한 키 값은 출력하지 않습니다.
 
 ```sh
@@ -110,3 +112,5 @@ python3 release_scope.py --all
 ```sh
 python3 "$(git rev-parse --show-toplevel)/release_scope.py"
 ```
+
+⭐ Release Scope가 공개 전에 실수를 막아 주었다면 저장소에 [Star](https://github.com/lsszz2100/release-scope/stargazers)를 눌러 주세요. 이슈와 아이디어는 언제나 환영합니다.

@@ -2,6 +2,8 @@
 
 [English](../README.md) · [한국어](README.ko.md) · [简体中文](README.zh.md)
 
+[![GitHub stars](https://img.shields.io/github/stars/lsszz2100/release-scope?style=social)](https://github.com/lsszz2100/release-scope/stargazers)
+
 Git の公開前にステージ済みの内容を検査する軽量ツールです。秘密鍵などのパターン、機密ファイル名、手動確認が必要なファイルを報告します。外部依存関係はなく、検出した認証情報の値は出力しません。
 
 ```sh
@@ -110,3 +112,5 @@ python3 release_scope.py --all
 ```sh
 python3 "$(git rev-parse --show-toplevel)/release_scope.py"
 ```
+
+⭐ Release Scope が公開前のミスを防いだら、リポジトリに [Star](https://github.com/lsszz2100/release-scope/stargazers) をお願いします。Issue やアイデアも歓迎です。
